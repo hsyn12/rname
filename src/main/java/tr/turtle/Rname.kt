@@ -33,7 +33,7 @@ import java.nio.file.Files
  *
  * There is a file named `1t2e3s4t5.txt` in the `test` directory.
  * It will be renamed to `_t_e_s_t_.txt` according to above example.
- * All operations are saved in a json file in the system temp directory.
+ * All operations are saved in a JSON file in the system temp directory.
  * If you type
  *
  * ```
@@ -62,9 +62,65 @@ fun main(vararg args: String) {
 	handleArgs(args)
 }
 
+fun help(){
+	println("""
+		* Renames files in a directory.
+ *
+ * Usage:
+ * ```
+ * rname [-d <directory_path>] undo | <regex_to_replace> [replacement_string = '']
+ * ```
+ *
+ * - `rname`              : name of the program
+ * - `directory_path`     : path of the directory that files will be renamed that exist into it
+ * - `undo`               : undo the last operation in the entered `directory_path`
+ * - `regex_to_replace`   : regex to match the file names
+ * - `replacement_string` : string to replace with matched parts. Default is empty string.
+ *
+ * Example:
+ * ```
+ * rname -d test [0-9] _
+ * ```
+ *
+ * - `test` : is the relative directory. It can be absolute or relative.
+ * - `[0-9]` : regex to match the file names. It matches any digit.
+ * - `_` : string to replace with. It can be omited to empty string. Empty string means removing the matched part.
+ *
+ * There is a file named `1t2e3s4t5.txt` in the `test` directory.
+ * It will be renamed to `_t_e_s_t_.txt` according to above example.
+ * All operations are saved in a JSON file in the system temp directory.
+ * If you type
+ *
+ * ```
+ * rname -d <directory_path> undo
+ * ```
+ * it will undo the last operation and deletes the backup file.
+ * `Last operation` means the last usage of the `rname` program in the `directory_path`.
+ * On the last usage maybe 100 files are renamed, `undo` will undo 100 files then.
+ *
+ * If directory is not specified, current directory is used.
+ *
+ * Example:
+ * ```
+ * rname [0-9] _
+ * ```
+ *
+ * Same is true for `undo`.
+ *
+ * ```
+ * rname undo
+ * ```
+	""".trimIndent())
+}
+
 fun handleArgs(args: Array<out String>) {
 	if (args.isEmpty()) {
 		println(USAGE)
+		return
+	}
+	
+	if  (args.contains("-h") || args.contains("--help")) {
+		help()
 		return
 	}
 	
