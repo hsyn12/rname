@@ -59,10 +59,12 @@ import java.nio.file.Files
  * @param args command line arguments
  */
 fun main(vararg args: String) {
+	println("Working in: ${File("").absolutePath}")
+	println("Arguments : ${args.contentDeepToString()}")
 	handleArgs(args)
 }
 
-fun help(){
+fun help() {
 	println("""
 		* Renames files in a directory.
  *
@@ -119,7 +121,7 @@ fun handleArgs(args: Array<out String>) {
 		return
 	}
 	
-	if  (args.contains("-h") || args.contains("--help")) {
+	if (args.contains("-h") || args.contains("--help")) {
 		help()
 		return
 	}
@@ -149,7 +151,7 @@ fun handleArgs(args: Array<out String>) {
 	}
 }
 
-val USAGE = """
+const val USAGE = """
 Usage : rname [-d <directory_path>] undo | <regex_to_match> [replacement_string = '']
 -d <directory_path>  : directory path
 undo                 : undo the last operation in the directory
